@@ -1,0 +1,2235 @@
+{
+  "project": {
+    "title": "Ứng dụng Học máy trong Phân loại Văn bản: Thực nghiệm Phân tích Cảm xúc Corona NLP",
+    "student_name": "Nguyễn Thị Phương Hằng",
+    "student_id": "4651130050",
+    "class_name": "Sư phạm Tin học K46",
+    "advisor": "TS. Lê Quang Hùng",
+    "university": "Trường Đại học Quy Nhơn - Khoa Sư phạm",
+    "dataset_source": "Corona_NLP_test.csv (Coronavirus Tweets NLP, Kaggle)"
+  },
+  "eda": {
+    "total_samples": 3798,
+    "train_samples": 3038,
+    "test_samples": 760,
+    "date_min": "2020-03-02",
+    "date_max": "2020-03-16",
+    "unique_dates": 15,
+    "word_count_stats": {
+      "min": 2,
+      "max": 62,
+      "mean": 32.91,
+      "median": 34.0,
+      "std": 11.77,
+      "q25": 24.0,
+      "q75": 43.0
+    },
+    "clean_word_count_stats": {
+      "mean": 34.32,
+      "median": 36.0
+    },
+    "char_count_mean": 213.42,
+    "social_signals": {
+      "with_url": 1583,
+      "with_hashtag": 2895,
+      "with_mention": 721,
+      "with_negation": 1366,
+      "with_corrupted_emoji": 310,
+      "with_encoding_noise": 862
+    },
+    "sentiment_5_distribution": {
+      "Extremely Negative": 592,
+      "Negative": 1041,
+      "Neutral": 619,
+      "Positive": 947,
+      "Extremely Positive": 599
+    },
+    "sentiment_3_distribution": {
+      "NEGATIVE": 1633,
+      "NEUTRAL": 619,
+      "POSITIVE": 1546
+    },
+    "topic_distribution": {
+      "PANIC_SUPPLY": 2270,
+      "PRICE_ECONOMY": 702,
+      "HEALTH_SAFETY": 201,
+      "DAILY_ONLINE": 473,
+      "GENERAL_NEWS": 152
+    },
+    "country_distribution": {
+      "Other Countries": 2202,
+      "United States": 1066,
+      "United Kingdom": 297,
+      "Canada": 106,
+      "India": 64,
+      "Australia": 63
+    },
+    "top_unigrams": [
+      {
+        "term": "covid",
+        "count": 2380
+      },
+      {
+        "term": "coronavirus",
+        "count": 1767
+      },
+      {
+        "term": "food",
+        "count": 1381
+      },
+      {
+        "term": "store",
+        "count": 1029
+      },
+      {
+        "term": "grocery",
+        "count": 823
+      },
+      {
+        "term": "stock",
+        "count": 803
+      },
+      {
+        "term": "people",
+        "count": 800
+      },
+      {
+        "term": "panic",
+        "count": 563
+      },
+      {
+        "term": "shopping",
+        "count": 532
+      },
+      {
+        "term": "corona",
+        "count": 527
+      },
+      {
+        "term": "supermarket",
+        "count": 520
+      },
+      {
+        "term": "online",
+        "count": 518
+      },
+      {
+        "term": "prices",
+        "count": 442
+      },
+      {
+        "term": "toilet",
+        "count": 414
+      },
+      {
+        "term": "paper",
+        "count": 406
+      },
+      {
+        "term": "just",
+        "count": 392
+      },
+      {
+        "term": "virus",
+        "count": 386
+      },
+      {
+        "term": "pandemic",
+        "count": 371
+      },
+      {
+        "term": "need",
+        "count": 368
+      },
+      {
+        "term": "like",
+        "count": 337
+      }
+    ],
+    "top_bigrams": [
+      {
+        "term": "grocery store",
+        "count": 680
+      },
+      {
+        "term": "toilet paper",
+        "count": 361
+      },
+      {
+        "term": "coronavirus pandemic",
+        "count": 243
+      },
+      {
+        "term": "corona virus",
+        "count": 238
+      },
+      {
+        "term": "online shopping",
+        "count": 229
+      },
+      {
+        "term": "stock food",
+        "count": 228
+      },
+      {
+        "term": "panic buying",
+        "count": 210
+      },
+      {
+        "term": "covid coronavirus",
+        "count": 178
+      },
+      {
+        "term": "corona outbreak",
+        "count": 158
+      },
+      {
+        "term": "coronavirus covid",
+        "count": 134
+      },
+      {
+        "term": "covid corona",
+        "count": 88
+      },
+      {
+        "term": "retail store",
+        "count": 74
+      },
+      {
+        "term": "coronavirus outbreak",
+        "count": 73
+      },
+      {
+        "term": "pandemic covid",
+        "count": 66
+      },
+      {
+        "term": "stay home",
+        "count": 65
+      },
+      {
+        "term": "hand sanitizer",
+        "count": 63
+      },
+      {
+        "term": "coronavirus covid19",
+        "count": 63
+      },
+      {
+        "term": "shopping online",
+        "count": 63
+      },
+      {
+        "term": "virus update",
+        "count": 61
+      },
+      {
+        "term": "covid19 coronavirus",
+        "count": 60
+      }
+    ],
+    "top_hashtags": [
+      {
+        "tag": "#covid_19",
+        "count": 1540
+      },
+      {
+        "tag": "#coronavirus",
+        "count": 1347
+      },
+      {
+        "tag": "#covid19",
+        "count": 298
+      },
+      {
+        "tag": "#coronaviruspandemic",
+        "count": 219
+      },
+      {
+        "tag": "#covid2019",
+        "count": 179
+      },
+      {
+        "tag": "#covid",
+        "count": 169
+      },
+      {
+        "tag": "#coronaoutbreak",
+        "count": 158
+      },
+      {
+        "tag": "#coronapocalypse",
+        "count": 136
+      },
+      {
+        "tag": "#panicbuying",
+        "count": 116
+      },
+      {
+        "tag": "#coronavirusupdate",
+        "count": 61
+      },
+      {
+        "tag": "#coronavirusoutbreak",
+        "count": 59
+      },
+      {
+        "tag": "#corona",
+        "count": 56
+      },
+      {
+        "tag": "#retail",
+        "count": 55
+      },
+      {
+        "tag": "#toiletpaper",
+        "count": 48
+      },
+      {
+        "tag": "#pandemic",
+        "count": 40
+      }
+    ],
+    "daily_timeline": [
+      {
+        "tweet_date_iso": "2020-03-02",
+        "NEGATIVE": 2,
+        "NEUTRAL": 0,
+        "POSITIVE": 2,
+        "total": 4
+      },
+      {
+        "tweet_date_iso": "2020-03-03",
+        "NEGATIVE": 0,
+        "NEUTRAL": 3,
+        "POSITIVE": 1,
+        "total": 4
+      },
+      {
+        "tweet_date_iso": "2020-03-04",
+        "NEGATIVE": 4,
+        "NEUTRAL": 0,
+        "POSITIVE": 4,
+        "total": 8
+      },
+      {
+        "tweet_date_iso": "2020-03-05",
+        "NEGATIVE": 1,
+        "NEUTRAL": 1,
+        "POSITIVE": 4,
+        "total": 6
+      },
+      {
+        "tweet_date_iso": "2020-03-06",
+        "NEGATIVE": 0,
+        "NEUTRAL": 0,
+        "POSITIVE": 2,
+        "total": 2
+      },
+      {
+        "tweet_date_iso": "2020-03-07",
+        "NEGATIVE": 5,
+        "NEUTRAL": 0,
+        "POSITIVE": 2,
+        "total": 7
+      },
+      {
+        "tweet_date_iso": "2020-03-08",
+        "NEGATIVE": 5,
+        "NEUTRAL": 2,
+        "POSITIVE": 2,
+        "total": 9
+      },
+      {
+        "tweet_date_iso": "2020-03-09",
+        "NEGATIVE": 8,
+        "NEUTRAL": 2,
+        "POSITIVE": 6,
+        "total": 16
+      },
+      {
+        "tweet_date_iso": "2020-03-10",
+        "NEGATIVE": 25,
+        "NEUTRAL": 7,
+        "POSITIVE": 22,
+        "total": 54
+      },
+      {
+        "tweet_date_iso": "2020-03-11",
+        "NEGATIVE": 58,
+        "NEUTRAL": 32,
+        "POSITIVE": 75,
+        "total": 165
+      },
+      {
+        "tweet_date_iso": "2020-03-12",
+        "NEGATIVE": 318,
+        "NEUTRAL": 100,
+        "POSITIVE": 267,
+        "total": 685
+      },
+      {
+        "tweet_date_iso": "2020-03-13",
+        "NEGATIVE": 533,
+        "NEUTRAL": 205,
+        "POSITIVE": 495,
+        "total": 1233
+      },
+      {
+        "tweet_date_iso": "2020-03-14",
+        "NEGATIVE": 277,
+        "NEUTRAL": 92,
+        "POSITIVE": 245,
+        "total": 614
+      },
+      {
+        "tweet_date_iso": "2020-03-15",
+        "NEGATIVE": 211,
+        "NEUTRAL": 95,
+        "POSITIVE": 213,
+        "total": 519
+      },
+      {
+        "tweet_date_iso": "2020-03-16",
+        "NEGATIVE": 186,
+        "NEUTRAL": 80,
+        "POSITIVE": 206,
+        "total": 472
+      }
+    ]
+  },
+  "tasks": {
+    "sentiment_3": {
+      "target_col": "sentiment_3",
+      "labels": [
+        "NEGATIVE",
+        "NEUTRAL",
+        "POSITIVE"
+      ],
+      "feature_dims": {
+        "condition_a": 500,
+        "condition_b": 3511
+      },
+      "condition_a": {
+        "Logistic Regression": {
+          "accuracy": 62.11,
+          "macro_f1": 57.89,
+          "weighted_f1": 61.44,
+          "macro_precision": 61.04,
+          "macro_recall": 56.67,
+          "raw_accuracy": 62.10526315789474,
+          "raw_macro_f1": 57.89444899185451,
+          "raw_weighted_f1": 61.444829998126714,
+          "confusion_matrix": [
+            [
+              223,
+              16,
+              87
+            ],
+            [
+              48,
+              44,
+              32
+            ],
+            [
+              89,
+              16,
+              205
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 61.94,
+              "recall": 68.4,
+              "f1": 65.01,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 57.89,
+              "recall": 35.48,
+              "f1": 44.0,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 63.27,
+              "recall": 66.13,
+              "f1": 64.67,
+              "support": 310
+            }
+          }
+        },
+        "Support Vector Machine": {
+          "accuracy": 61.71,
+          "macro_f1": 58.12,
+          "weighted_f1": 61.36,
+          "macro_precision": 59.44,
+          "macro_recall": 57.34,
+          "raw_accuracy": 61.71052631578947,
+          "raw_macro_f1": 58.1179749319266,
+          "raw_weighted_f1": 61.35753155398931,
+          "confusion_matrix": [
+            [
+              218,
+              22,
+              86
+            ],
+            [
+              44,
+              50,
+              30
+            ],
+            [
+              85,
+              24,
+              201
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 62.82,
+              "recall": 66.87,
+              "f1": 64.78,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 52.08,
+              "recall": 40.32,
+              "f1": 45.45,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 63.41,
+              "recall": 64.84,
+              "f1": 64.11,
+              "support": 310
+            }
+          }
+        },
+        "Random Forest": {
+          "accuracy": 61.97,
+          "macro_f1": 57.71,
+          "weighted_f1": 61.17,
+          "macro_precision": 62.6,
+          "macro_recall": 56.19,
+          "raw_accuracy": 61.973684210526315,
+          "raw_macro_f1": 57.708396296329546,
+          "raw_weighted_f1": 61.16901034690374,
+          "confusion_matrix": [
+            [
+              233,
+              9,
+              84
+            ],
+            [
+              57,
+              42,
+              25
+            ],
+            [
+              99,
+              15,
+              196
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 59.9,
+              "recall": 71.47,
+              "f1": 65.17,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 63.64,
+              "recall": 33.87,
+              "f1": 44.21,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 64.26,
+              "recall": 63.23,
+              "f1": 63.74,
+              "support": 310
+            }
+          }
+        },
+        "Naive Bayes": {
+          "accuracy": 56.97,
+          "macro_f1": 46.99,
+          "weighted_f1": 54.05,
+          "macro_precision": 61.34,
+          "macro_recall": 47.58,
+          "raw_accuracy": 56.97368421052632,
+          "raw_macro_f1": 46.98953177447802,
+          "raw_weighted_f1": 54.05040378724589,
+          "confusion_matrix": [
+            [
+              235,
+              5,
+              86
+            ],
+            [
+              70,
+              14,
+              40
+            ],
+            [
+              125,
+              1,
+              184
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 54.65,
+              "recall": 72.09,
+              "f1": 62.17,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 70.0,
+              "recall": 11.29,
+              "f1": 19.44,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 59.35,
+              "recall": 59.35,
+              "f1": 59.35,
+              "support": 310
+            }
+          }
+        },
+        "Multi-Layer Perceptron": {
+          "accuracy": 60.53,
+          "macro_f1": 54.22,
+          "weighted_f1": 58.96,
+          "macro_precision": 64.64,
+          "macro_recall": 52.99,
+          "raw_accuracy": 60.526315789473685,
+          "raw_macro_f1": 54.22016244910301,
+          "raw_weighted_f1": 58.96028207603003,
+          "confusion_matrix": [
+            [
+              217,
+              9,
+              100
+            ],
+            [
+              54,
+              29,
+              41
+            ],
+            [
+              95,
+              1,
+              214
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 59.29,
+              "recall": 66.56,
+              "f1": 62.72,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 74.36,
+              "recall": 23.39,
+              "f1": 35.58,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 60.28,
+              "recall": 69.03,
+              "f1": 64.36,
+              "support": 310
+            }
+          }
+        }
+      },
+      "condition_b": {
+        "Logistic Regression": {
+          "accuracy": 66.97,
+          "macro_f1": 62.4,
+          "weighted_f1": 66.23,
+          "macro_precision": 66.06,
+          "macro_recall": 61.03,
+          "raw_accuracy": 66.97368421052632,
+          "raw_macro_f1": 62.40016621141849,
+          "raw_weighted_f1": 66.2289674855345,
+          "confusion_matrix": [
+            [
+              242,
+              14,
+              70
+            ],
+            [
+              39,
+              47,
+              38
+            ],
+            [
+              77,
+              13,
+              220
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 67.6,
+              "recall": 74.23,
+              "f1": 70.76,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 63.51,
+              "recall": 37.9,
+              "f1": 47.47,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 67.07,
+              "recall": 70.97,
+              "f1": 68.97,
+              "support": 310
+            }
+          }
+        },
+        "Support Vector Machine": {
+          "accuracy": 68.16,
+          "macro_f1": 64.17,
+          "weighted_f1": 67.68,
+          "macro_precision": 66.19,
+          "macro_recall": 63.12,
+          "raw_accuracy": 68.15789473684211,
+          "raw_macro_f1": 64.16903491443739,
+          "raw_weighted_f1": 67.68400881562941,
+          "confusion_matrix": [
+            [
+              245,
+              20,
+              61
+            ],
+            [
+              36,
+              54,
+              34
+            ],
+            [
+              75,
+              16,
+              219
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 68.82,
+              "recall": 75.15,
+              "f1": 71.85,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 60.0,
+              "recall": 43.55,
+              "f1": 50.47,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 69.75,
+              "recall": 70.65,
+              "f1": 70.19,
+              "support": 310
+            }
+          }
+        },
+        "Random Forest": {
+          "accuracy": 64.34,
+          "macro_f1": 61.21,
+          "weighted_f1": 63.89,
+          "macro_precision": 64.33,
+          "macro_recall": 59.76,
+          "raw_accuracy": 64.34210526315789,
+          "raw_macro_f1": 61.208255739144114,
+          "raw_weighted_f1": 63.89126486621872,
+          "confusion_matrix": [
+            [
+              229,
+              15,
+              82
+            ],
+            [
+              42,
+              52,
+              30
+            ],
+            [
+              88,
+              14,
+              208
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 63.79,
+              "recall": 70.25,
+              "f1": 66.86,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 64.2,
+              "recall": 41.94,
+              "f1": 50.73,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 65.0,
+              "recall": 67.1,
+              "f1": 66.03,
+              "support": 310
+            }
+          }
+        },
+        "Naive Bayes": {
+          "accuracy": 63.03,
+          "macro_f1": 51.81,
+          "weighted_f1": 59.79,
+          "macro_precision": 65.82,
+          "macro_recall": 52.57,
+          "raw_accuracy": 63.026315789473685,
+          "raw_macro_f1": 51.81131977167016,
+          "raw_weighted_f1": 59.785956308423,
+          "confusion_matrix": [
+            [
+              256,
+              4,
+              66
+            ],
+            [
+              62,
+              15,
+              47
+            ],
+            [
+              100,
+              2,
+              208
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 61.24,
+              "recall": 78.53,
+              "f1": 68.82,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 71.43,
+              "recall": 12.1,
+              "f1": 20.69,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 64.8,
+              "recall": 67.1,
+              "f1": 65.93,
+              "support": 310
+            }
+          }
+        },
+        "Multi-Layer Perceptron": {
+          "accuracy": 66.32,
+          "macro_f1": 62.33,
+          "weighted_f1": 65.8,
+          "macro_precision": 64.73,
+          "macro_recall": 61.19,
+          "raw_accuracy": 66.3157894736842,
+          "raw_macro_f1": 62.33293742233156,
+          "raw_weighted_f1": 65.79599429202815,
+          "confusion_matrix": [
+            [
+              233,
+              15,
+              78
+            ],
+            [
+              40,
+              51,
+              33
+            ],
+            [
+              71,
+              19,
+              220
+            ]
+          ],
+          "per_class": {
+            "NEGATIVE": {
+              "precision": 67.73,
+              "recall": 71.47,
+              "f1": 69.55,
+              "support": 326
+            },
+            "NEUTRAL": {
+              "precision": 60.0,
+              "recall": 41.13,
+              "f1": 48.8,
+              "support": 124
+            },
+            "POSITIVE": {
+              "precision": 66.47,
+              "recall": 70.97,
+              "f1": 68.64,
+              "support": 310
+            }
+          }
+        }
+      },
+      "comparison": [
+        {
+          "model": "Logistic Regression",
+          "acc_a": 62.11,
+          "acc_b": 66.97,
+          "delta_acc": 4.87,
+          "macro_f1_a": 57.89,
+          "macro_f1_b": 62.4,
+          "delta_macro_f1": 4.51,
+          "weighted_f1_a": 61.44,
+          "weighted_f1_b": 66.23,
+          "delta_weighted_f1": 4.78
+        },
+        {
+          "model": "Support Vector Machine",
+          "acc_a": 61.71,
+          "acc_b": 68.16,
+          "delta_acc": 6.45,
+          "macro_f1_a": 58.12,
+          "macro_f1_b": 64.17,
+          "delta_macro_f1": 6.05,
+          "weighted_f1_a": 61.36,
+          "weighted_f1_b": 67.68,
+          "delta_weighted_f1": 6.33
+        },
+        {
+          "model": "Random Forest",
+          "acc_a": 61.97,
+          "acc_b": 64.34,
+          "delta_acc": 2.37,
+          "macro_f1_a": 57.71,
+          "macro_f1_b": 61.21,
+          "delta_macro_f1": 3.5,
+          "weighted_f1_a": 61.17,
+          "weighted_f1_b": 63.89,
+          "delta_weighted_f1": 2.72
+        },
+        {
+          "model": "Naive Bayes",
+          "acc_a": 56.97,
+          "acc_b": 63.03,
+          "delta_acc": 6.05,
+          "macro_f1_a": 46.99,
+          "macro_f1_b": 51.81,
+          "delta_macro_f1": 4.82,
+          "weighted_f1_a": 54.05,
+          "weighted_f1_b": 59.79,
+          "delta_weighted_f1": 5.74
+        },
+        {
+          "model": "Multi-Layer Perceptron",
+          "acc_a": 60.53,
+          "acc_b": 66.32,
+          "delta_acc": 5.79,
+          "macro_f1_a": 54.22,
+          "macro_f1_b": 62.33,
+          "delta_macro_f1": 8.11,
+          "weighted_f1_a": 58.96,
+          "weighted_f1_b": 65.8,
+          "delta_weighted_f1": 6.84
+        }
+      ],
+      "top_xai_features": {
+        "NEGATIVE": [
+          {
+            "feature": "no",
+            "weight": 3.0818
+          },
+          {
+            "feature": "demand",
+            "weight": 2.2375
+          },
+          {
+            "feature": "shit",
+            "weight": 1.8218
+          },
+          {
+            "feature": "panic",
+            "weight": 1.7597
+          },
+          {
+            "feature": "low",
+            "weight": 1.6975
+          },
+          {
+            "feature": "die",
+            "weight": 1.6198
+          },
+          {
+            "feature": "crisis",
+            "weight": 1.5131
+          },
+          {
+            "feature": "stop",
+            "weight": 1.5112
+          },
+          {
+            "feature": "damn",
+            "weight": 1.3665
+          },
+          {
+            "feature": "sick",
+            "weight": 1.3464
+          },
+          {
+            "feature": "fears",
+            "weight": 1.3457
+          },
+          {
+            "feature": "ass",
+            "weight": 1.3262
+          }
+        ],
+        "NEUTRAL": [
+          {
+            "feature": "store in",
+            "weight": 1.1725
+          },
+          {
+            "feature": "might",
+            "weight": 1.1289
+          },
+          {
+            "feature": "panicbuying",
+            "weight": 1.0074
+          },
+          {
+            "feature": "currently",
+            "weight": 0.9959
+          },
+          {
+            "feature": "nike",
+            "weight": 0.9607
+          },
+          {
+            "feature": "in supermarket",
+            "weight": 0.9508
+          },
+          {
+            "feature": "supermarket",
+            "weight": 0.9433
+          },
+          {
+            "feature": "what to",
+            "weight": 0.9331
+          },
+          {
+            "feature": "public",
+            "weight": 0.8996
+          },
+          {
+            "feature": "if we",
+            "weight": 0.8919
+          },
+          {
+            "feature": "affecting",
+            "weight": 0.8895
+          },
+          {
+            "feature": "rationing",
+            "weight": 0.8863
+          }
+        ],
+        "POSITIVE": [
+          {
+            "feature": "like",
+            "weight": 4.2482
+          },
+          {
+            "feature": "hand",
+            "weight": 3.3798
+          },
+          {
+            "feature": "please",
+            "weight": 2.5621
+          },
+          {
+            "feature": "help",
+            "weight": 1.878
+          },
+          {
+            "feature": "safety",
+            "weight": 1.6053
+          },
+          {
+            "feature": "will not",
+            "weight": 1.5983
+          },
+          {
+            "feature": "increase",
+            "weight": 1.5592
+          },
+          {
+            "feature": "their",
+            "weight": 1.5001
+          },
+          {
+            "feature": "great",
+            "weight": 1.4616
+          },
+          {
+            "feature": "increased",
+            "weight": 1.4198
+          },
+          {
+            "feature": "best",
+            "weight": 1.3886
+          },
+          {
+            "feature": "share",
+            "weight": 1.3782
+          }
+        ]
+      }
+    },
+    "sentiment_5": {
+      "target_col": "sentiment_5",
+      "labels": [
+        "Extremely Negative",
+        "Negative",
+        "Neutral",
+        "Positive",
+        "Extremely Positive"
+      ],
+      "feature_dims": {
+        "condition_a": 500,
+        "condition_b": 3511
+      },
+      "condition_a": {
+        "Logistic Regression": {
+          "accuracy": 43.16,
+          "macro_f1": 43.88,
+          "weighted_f1": 43.35,
+          "macro_precision": 47.24,
+          "macro_recall": 42.36,
+          "raw_accuracy": 43.15789473684211,
+          "raw_macro_f1": 43.88380194814441,
+          "raw_weighted_f1": 43.348074319900896,
+          "confusion_matrix": [
+            [
+              43,
+              53,
+              3,
+              14,
+              5
+            ],
+            [
+              15,
+              105,
+              27,
+              53,
+              8
+            ],
+            [
+              4,
+              38,
+              55,
+              27,
+              0
+            ],
+            [
+              8,
+              57,
+              22,
+              77,
+              26
+            ],
+            [
+              5,
+              20,
+              5,
+              42,
+              48
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 57.33,
+              "recall": 36.44,
+              "f1": 44.56,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 38.46,
+              "recall": 50.48,
+              "f1": 43.66,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 49.11,
+              "recall": 44.35,
+              "f1": 46.61,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 36.15,
+              "recall": 40.53,
+              "f1": 38.21,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 55.17,
+              "recall": 40.0,
+              "f1": 46.38,
+              "support": 120
+            }
+          }
+        },
+        "Support Vector Machine": {
+          "accuracy": 43.16,
+          "macro_f1": 44.29,
+          "weighted_f1": 43.18,
+          "macro_precision": 44.89,
+          "macro_recall": 43.94,
+          "raw_accuracy": 43.15789473684211,
+          "raw_macro_f1": 44.29253593354264,
+          "raw_weighted_f1": 43.18008348625081,
+          "confusion_matrix": [
+            [
+              52,
+              46,
+              3,
+              12,
+              5
+            ],
+            [
+              23,
+              93,
+              33,
+              47,
+              12
+            ],
+            [
+              5,
+              34,
+              60,
+              24,
+              1
+            ],
+            [
+              13,
+              47,
+              28,
+              65,
+              37
+            ],
+            [
+              8,
+              19,
+              7,
+              28,
+              58
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 51.49,
+              "recall": 44.07,
+              "f1": 47.49,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 38.91,
+              "recall": 44.71,
+              "f1": 41.61,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 45.8,
+              "recall": 48.39,
+              "f1": 47.06,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 36.93,
+              "recall": 34.21,
+              "f1": 35.52,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 51.33,
+              "recall": 48.33,
+              "f1": 49.79,
+              "support": 120
+            }
+          }
+        },
+        "Random Forest": {
+          "accuracy": 43.03,
+          "macro_f1": 42.89,
+          "weighted_f1": 42.7,
+          "macro_precision": 51.34,
+          "macro_recall": 41.18,
+          "raw_accuracy": 43.026315789473685,
+          "raw_macro_f1": 42.88714373208061,
+          "raw_weighted_f1": 42.701155085304364,
+          "confusion_matrix": [
+            [
+              32,
+              55,
+              7,
+              23,
+              1
+            ],
+            [
+              12,
+              121,
+              22,
+              47,
+              6
+            ],
+            [
+              1,
+              39,
+              63,
+              20,
+              1
+            ],
+            [
+              5,
+              82,
+              23,
+              74,
+              6
+            ],
+            [
+              4,
+              31,
+              6,
+              42,
+              37
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 59.26,
+              "recall": 27.12,
+              "f1": 37.21,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 36.89,
+              "recall": 58.17,
+              "f1": 45.15,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 52.07,
+              "recall": 50.81,
+              "f1": 51.43,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 35.92,
+              "recall": 38.95,
+              "f1": 37.37,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 72.55,
+              "recall": 30.83,
+              "f1": 43.27,
+              "support": 120
+            }
+          }
+        },
+        "Naive Bayes": {
+          "accuracy": 38.16,
+          "macro_f1": 35.32,
+          "weighted_f1": 36.48,
+          "macro_precision": 52.15,
+          "macro_recall": 34.06,
+          "raw_accuracy": 38.15789473684211,
+          "raw_macro_f1": 35.32123962861668,
+          "raw_weighted_f1": 36.48086630398969,
+          "confusion_matrix": [
+            [
+              16,
+              84,
+              3,
+              14,
+              1
+            ],
+            [
+              7,
+              129,
+              15,
+              56,
+              1
+            ],
+            [
+              1,
+              56,
+              34,
+              33,
+              0
+            ],
+            [
+              1,
+              91,
+              7,
+              82,
+              9
+            ],
+            [
+              0,
+              34,
+              0,
+              57,
+              29
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 64.0,
+              "recall": 13.56,
+              "f1": 22.38,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 32.74,
+              "recall": 62.02,
+              "f1": 42.86,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 57.63,
+              "recall": 27.42,
+              "f1": 37.16,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 33.88,
+              "recall": 43.16,
+              "f1": 37.96,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 72.5,
+              "recall": 24.17,
+              "f1": 36.25,
+              "support": 120
+            }
+          }
+        },
+        "Multi-Layer Perceptron": {
+          "accuracy": 43.95,
+          "macro_f1": 44.59,
+          "weighted_f1": 44.03,
+          "macro_precision": 46.88,
+          "macro_recall": 43.65,
+          "raw_accuracy": 43.94736842105263,
+          "raw_macro_f1": 44.58606298459199,
+          "raw_weighted_f1": 44.02696780285291,
+          "confusion_matrix": [
+            [
+              47,
+              51,
+              4,
+              10,
+              6
+            ],
+            [
+              14,
+              105,
+              32,
+              41,
+              16
+            ],
+            [
+              3,
+              35,
+              60,
+              24,
+              2
+            ],
+            [
+              8,
+              53,
+              30,
+              72,
+              27
+            ],
+            [
+              4,
+              17,
+              10,
+              39,
+              50
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 61.84,
+              "recall": 39.83,
+              "f1": 48.45,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 40.23,
+              "recall": 50.48,
+              "f1": 44.78,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 44.12,
+              "recall": 48.39,
+              "f1": 46.15,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 38.71,
+              "recall": 37.89,
+              "f1": 38.3,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 49.5,
+              "recall": 41.67,
+              "f1": 45.25,
+              "support": 120
+            }
+          }
+        }
+      },
+      "condition_b": {
+        "Logistic Regression": {
+          "accuracy": 44.08,
+          "macro_f1": 45.37,
+          "weighted_f1": 44.46,
+          "macro_precision": 50.32,
+          "macro_recall": 43.39,
+          "raw_accuracy": 44.07894736842105,
+          "raw_macro_f1": 45.36997128341967,
+          "raw_weighted_f1": 44.45749360743991,
+          "confusion_matrix": [
+            [
+              39,
+              58,
+              4,
+              16,
+              1
+            ],
+            [
+              18,
+              108,
+              21,
+              60,
+              1
+            ],
+            [
+              0,
+              37,
+              61,
+              26,
+              0
+            ],
+            [
+              6,
+              61,
+              24,
+              75,
+              24
+            ],
+            [
+              3,
+              15,
+              4,
+              46,
+              52
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 59.09,
+              "recall": 33.05,
+              "f1": 42.39,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 38.71,
+              "recall": 51.92,
+              "f1": 44.35,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 53.51,
+              "recall": 49.19,
+              "f1": 51.26,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 33.63,
+              "recall": 39.47,
+              "f1": 36.32,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 66.67,
+              "recall": 43.33,
+              "f1": 52.53,
+              "support": 120
+            }
+          }
+        },
+        "Support Vector Machine": {
+          "accuracy": 43.55,
+          "macro_f1": 45.02,
+          "weighted_f1": 43.75,
+          "macro_precision": 46.31,
+          "macro_recall": 44.22,
+          "raw_accuracy": 43.55263157894737,
+          "raw_macro_f1": 45.023449819320085,
+          "raw_weighted_f1": 43.75295340238174,
+          "confusion_matrix": [
+            [
+              50,
+              46,
+              6,
+              15,
+              1
+            ],
+            [
+              28,
+              96,
+              27,
+              52,
+              5
+            ],
+            [
+              2,
+              31,
+              61,
+              27,
+              3
+            ],
+            [
+              8,
+              52,
+              28,
+              65,
+              37
+            ],
+            [
+              4,
+              13,
+              6,
+              38,
+              59
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 54.35,
+              "recall": 42.37,
+              "f1": 47.62,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 40.34,
+              "recall": 46.15,
+              "f1": 43.05,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 47.66,
+              "recall": 49.19,
+              "f1": 48.41,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 32.99,
+              "recall": 34.21,
+              "f1": 33.59,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 56.19,
+              "recall": 49.17,
+              "f1": 52.44,
+              "support": 120
+            }
+          }
+        },
+        "Random Forest": {
+          "accuracy": 45.39,
+          "macro_f1": 45.92,
+          "weighted_f1": 45.38,
+          "macro_precision": 51.04,
+          "macro_recall": 44.39,
+          "raw_accuracy": 45.39473684210527,
+          "raw_macro_f1": 45.91859155183446,
+          "raw_weighted_f1": 45.37967271932117,
+          "confusion_matrix": [
+            [
+              33,
+              59,
+              4,
+              20,
+              2
+            ],
+            [
+              13,
+              111,
+              21,
+              53,
+              10
+            ],
+            [
+              0,
+              35,
+              63,
+              25,
+              1
+            ],
+            [
+              3,
+              59,
+              21,
+              82,
+              25
+            ],
+            [
+              3,
+              16,
+              5,
+              40,
+              56
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 63.46,
+              "recall": 27.97,
+              "f1": 38.82,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 39.64,
+              "recall": 53.37,
+              "f1": 45.49,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 55.26,
+              "recall": 50.81,
+              "f1": 52.94,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 37.27,
+              "recall": 43.16,
+              "f1": 40.0,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 59.57,
+              "recall": 46.67,
+              "f1": 52.34,
+              "support": 120
+            }
+          }
+        },
+        "Naive Bayes": {
+          "accuracy": 38.68,
+          "macro_f1": 35.21,
+          "weighted_f1": 36.66,
+          "macro_precision": 50.17,
+          "macro_recall": 34.29,
+          "raw_accuracy": 38.68421052631579,
+          "raw_macro_f1": 35.21343612153272,
+          "raw_weighted_f1": 36.66385430351592,
+          "confusion_matrix": [
+            [
+              19,
+              84,
+              1,
+              13,
+              1
+            ],
+            [
+              7,
+              135,
+              12,
+              54,
+              0
+            ],
+            [
+              0,
+              59,
+              28,
+              37,
+              0
+            ],
+            [
+              2,
+              80,
+              10,
+              83,
+              15
+            ],
+            [
+              1,
+              34,
+              3,
+              53,
+              29
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 65.52,
+              "recall": 16.1,
+              "f1": 25.85,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 34.44,
+              "recall": 64.9,
+              "f1": 45.0,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 51.85,
+              "recall": 22.58,
+              "f1": 31.46,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 34.58,
+              "recall": 43.68,
+              "f1": 38.6,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 64.44,
+              "recall": 24.17,
+              "f1": 35.15,
+              "support": 120
+            }
+          }
+        },
+        "Multi-Layer Perceptron": {
+          "accuracy": 43.42,
+          "macro_f1": 44.95,
+          "weighted_f1": 43.78,
+          "macro_precision": 46.72,
+          "macro_recall": 43.82,
+          "raw_accuracy": 43.42105263157895,
+          "raw_macro_f1": 44.95020767958503,
+          "raw_weighted_f1": 43.78283395729349,
+          "confusion_matrix": [
+            [
+              54,
+              45,
+              3,
+              14,
+              2
+            ],
+            [
+              30,
+              96,
+              23,
+              57,
+              2
+            ],
+            [
+              2,
+              31,
+              60,
+              29,
+              2
+            ],
+            [
+              9,
+              48,
+              30,
+              69,
+              34
+            ],
+            [
+              4,
+              12,
+              4,
+              49,
+              51
+            ]
+          ],
+          "per_class": {
+            "Extremely Negative": {
+              "precision": 54.55,
+              "recall": 45.76,
+              "f1": 49.77,
+              "support": 118
+            },
+            "Negative": {
+              "precision": 41.38,
+              "recall": 46.15,
+              "f1": 43.64,
+              "support": 208
+            },
+            "Neutral": {
+              "precision": 50.0,
+              "recall": 48.39,
+              "f1": 49.18,
+              "support": 124
+            },
+            "Positive": {
+              "precision": 31.65,
+              "recall": 36.32,
+              "f1": 33.82,
+              "support": 190
+            },
+            "Extremely Positive": {
+              "precision": 56.04,
+              "recall": 42.5,
+              "f1": 48.34,
+              "support": 120
+            }
+          }
+        }
+      },
+      "comparison": [
+        {
+          "model": "Logistic Regression",
+          "acc_a": 43.16,
+          "acc_b": 44.08,
+          "delta_acc": 0.92,
+          "macro_f1_a": 43.88,
+          "macro_f1_b": 45.37,
+          "delta_macro_f1": 1.49,
+          "weighted_f1_a": 43.35,
+          "weighted_f1_b": 44.46,
+          "delta_weighted_f1": 1.11
+        },
+        {
+          "model": "Support Vector Machine",
+          "acc_a": 43.16,
+          "acc_b": 43.55,
+          "delta_acc": 0.39,
+          "macro_f1_a": 44.29,
+          "macro_f1_b": 45.02,
+          "delta_macro_f1": 0.73,
+          "weighted_f1_a": 43.18,
+          "weighted_f1_b": 43.75,
+          "delta_weighted_f1": 0.57
+        },
+        {
+          "model": "Random Forest",
+          "acc_a": 43.03,
+          "acc_b": 45.39,
+          "delta_acc": 2.37,
+          "macro_f1_a": 42.89,
+          "macro_f1_b": 45.92,
+          "delta_macro_f1": 3.03,
+          "weighted_f1_a": 42.7,
+          "weighted_f1_b": 45.38,
+          "delta_weighted_f1": 2.68
+        },
+        {
+          "model": "Naive Bayes",
+          "acc_a": 38.16,
+          "acc_b": 38.68,
+          "delta_acc": 0.53,
+          "macro_f1_a": 35.32,
+          "macro_f1_b": 35.21,
+          "delta_macro_f1": -0.11,
+          "weighted_f1_a": 36.48,
+          "weighted_f1_b": 36.66,
+          "delta_weighted_f1": 0.18
+        },
+        {
+          "model": "Multi-Layer Perceptron",
+          "acc_a": 43.95,
+          "acc_b": 43.42,
+          "delta_acc": -0.53,
+          "macro_f1_a": 44.59,
+          "macro_f1_b": 44.95,
+          "delta_macro_f1": 0.36,
+          "weighted_f1_a": 44.03,
+          "weighted_f1_b": 43.78,
+          "delta_weighted_f1": -0.24
+        }
+      ],
+      "top_xai_features": {
+        "Extremely Negative": [
+          {
+            "feature": "no",
+            "weight": 3.0527
+          },
+          {
+            "feature": "shit",
+            "weight": 1.9789
+          },
+          {
+            "feature": "crisis",
+            "weight": 1.8868
+          },
+          {
+            "feature": "wtf",
+            "weight": 1.7393
+          },
+          {
+            "feature": "die",
+            "weight": 1.6487
+          },
+          {
+            "feature": "stop",
+            "weight": 1.6019
+          },
+          {
+            "feature": "mad",
+            "weight": 1.5739
+          },
+          {
+            "feature": "ass",
+            "weight": 1.5637
+          },
+          {
+            "feature": "panic",
+            "weight": 1.5037
+          },
+          {
+            "feature": "hell",
+            "weight": 1.4327
+          },
+          {
+            "feature": "fear",
+            "weight": 1.3821
+          },
+          {
+            "feature": "but",
+            "weight": 1.332
+          }
+        ],
+        "Extremely Positive": [
+          {
+            "feature": "hand",
+            "weight": 3.0572
+          },
+          {
+            "feature": "please",
+            "weight": 3.0561
+          },
+          {
+            "feature": "like",
+            "weight": 2.6648
+          },
+          {
+            "feature": "help",
+            "weight": 2.3414
+          },
+          {
+            "feature": "best",
+            "weight": 1.8813
+          },
+          {
+            "feature": "great",
+            "weight": 1.6948
+          },
+          {
+            "feature": "will not",
+            "weight": 1.6144
+          },
+          {
+            "feature": "share",
+            "weight": 1.6
+          },
+          {
+            "feature": "love",
+            "weight": 1.5368
+          },
+          {
+            "feature": "luck",
+            "weight": 1.4924
+          },
+          {
+            "feature": "free",
+            "weight": 1.4807
+          },
+          {
+            "feature": "friends",
+            "weight": 1.4221
+          }
+        ],
+        "Negative": [
+          {
+            "feature": "demand",
+            "weight": 2.0024
+          },
+          {
+            "feature": "low",
+            "weight": 1.8807
+          },
+          {
+            "feature": "gone",
+            "weight": 1.4526
+          },
+          {
+            "feature": "no",
+            "weight": 1.344
+          },
+          {
+            "feature": "amid",
+            "weight": 1.3367
+          },
+          {
+            "feature": "out",
+            "weight": 1.2974
+          },
+          {
+            "feature": "panic",
+            "weight": 1.2695
+          },
+          {
+            "feature": "in the",
+            "weight": 1.2302
+          },
+          {
+            "feature": "spreading",
+            "weight": 1.2139
+          },
+          {
+            "feature": "consumers",
+            "weight": 1.1388
+          },
+          {
+            "feature": "sick",
+            "weight": 1.1383
+          },
+          {
+            "feature": "shortage",
+            "weight": 1.1328
+          }
+        ],
+        "Neutral": [
+          {
+            "feature": "store in",
+            "weight": 1.3586
+          },
+          {
+            "feature": "supermarket",
+            "weight": 1.2185
+          },
+          {
+            "feature": "might",
+            "weight": 1.1549
+          },
+          {
+            "feature": "in supermarket",
+            "weight": 1.1196
+          },
+          {
+            "feature": "panicbuying",
+            "weight": 1.1121
+          },
+          {
+            "feature": "currently",
+            "weight": 1.0469
+          },
+          {
+            "feature": "nike",
+            "weight": 1.0341
+          },
+          {
+            "feature": "what to",
+            "weight": 1.016
+          },
+          {
+            "feature": "stock",
+            "weight": 0.9807
+          },
+          {
+            "feature": "retail",
+            "weight": 0.9774
+          },
+          {
+            "feature": "waiting",
+            "weight": 0.9763
+          },
+          {
+            "feature": "impact",
+            "weight": 0.9676
+          }
+        ],
+        "Positive": [
+          {
+            "feature": "like",
+            "weight": 3.0449
+          },
+          {
+            "feature": "hand",
+            "weight": 1.61
+          },
+          {
+            "feature": "increase",
+            "weight": 1.4639
+          },
+          {
+            "feature": "super",
+            "weight": 1.3374
+          },
+          {
+            "feature": "supermarkets",
+            "weight": 1.33
+          },
+          {
+            "feature": "smart",
+            "weight": 1.2372
+          },
+          {
+            "feature": "time for",
+            "weight": 1.116
+          },
+          {
+            "feature": "hand sanitizer",
+            "weight": 1.0952
+          },
+          {
+            "feature": "prepared",
+            "weight": 1.0743
+          },
+          {
+            "feature": "restaurant",
+            "weight": 1.0341
+          },
+          {
+            "feature": "increased",
+            "weight": 1.0341
+          },
+          {
+            "feature": "may",
+            "weight": 1.0333
+          }
+        ]
+      }
+    }
+  },
+  "error_analysis": {
+    "test_total": 760,
+    "lr_3_correct_A": 472,
+    "lr_3_correct_B": 509,
+    "improved_A_to_B_count": 84,
+    "accuracy_on_negation_A": 63.6,
+    "accuracy_on_negation_B": 69.35,
+    "accuracy_on_corrupted_emoji_A": 60.71,
+    "accuracy_on_corrupted_emoji_B": 67.86
+  }
+}
